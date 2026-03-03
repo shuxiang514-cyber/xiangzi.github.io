@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>翔子 · 个人主页</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+:root{
+  --blue:#1f5fff;
+  --blue-600:#1747c9;
+  --gray-900:#0f1217;
+  --gray-800:#151922;
+  --gray-700:#1b2130;
+  --gray-300:#c7ced9;
+  --orange:#ff7a00;
+  --text:#e9edf5;
+  --muted:#a7b0c0;
+  --card:#121621;
+  --glass:rgba(18,22,33,.5);
+  --shadow:0 10px 30px rgba(0,0,0,.25);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 600px at 20% -20%, #1a3bff22 0%, transparent 60%),
+    radial-gradient(1200px 600px at 80% 120%, #ff7a0022 0%, transparent 60%),
+    linear-gradient(180deg, var(--gray-900), var(--gray-800));
+}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:80px 0}
+section.compact{padding:48px 0}
+.card{
+  background:linear-gradient(180deg, #101521, #0c111b);
+  border:1px solid #1f2635;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+/* Navbar */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  backdrop-filter:saturate(160%) blur(12px);
+  background:var(--glass);
+  transition:background .25s ease,border-color .25s ease;
+  border-bottom:1px solid transparent;
+}
+header.scrolled{background:rgba(18,22,33,.85);border-bottom-color:#212a3a}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:14px 24px;
+}
+.brand{
+  display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.4px
+}
+.brand .logo{
+  width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--blue),#5aa0ff);
+  display:grid;place-items:center;color:#fff;font-size:18px;font-weight:700
+}
+.brand .text{font-size:16px}
+.menu{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap
+}
+.menu a{
+  padding:10px 12px;border-radius:10px;color:var(--muted);
+  transition:color .2s ease,background .2s ease,transform .2s ease
+}
+.menu a:hover{color:var(--text);background:#1a2030;transform:translateY(-2px)}
+@media (max-width:860px){
+  .menu{gap:8px}
+  .menu a{padding:8px 10px}
+}
+
+/* Hero */
+#home{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden}
+#hero-canvas{position:absolute;inset:0;z-index:0}
+.hero-inner{position:relative;z-index:1}
+.hero-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center
+}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr;gap:24px}}
+.hero-copy h1{
+  font-size:56px;line-height:1.05;margin:0 0 16px;color:#f3f6ff
+}
+.hero-copy h2{
+  font-size:20px;font-weight:600;color:var(--muted);margin:0 0 28px
+}
+@media (max-width:640px){
+  .hero-copy h1{font-size:40px}
+  .hero-copy h2{font-size:18px}
+}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:12px 18px;border-radius:14px;border:1px solid #263049;
+  background:#162034;color:#dfe6f3;font-weight:600;letter-spacing:.2px;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,.35)}
+.btn.primary{background:linear-gradient(135deg,var(--blue),#5a8cff);border-color:#2e5cff}
+.btn.primary:hover{background:linear-gradient(135deg,#2251ff,#6a98ff)}
+.btn.outline{background:transparent;border-color:#38507a}
+.btn.outline:hover{background:#16243b}
+.hero-photo{
+  border-radius:20px;overflow:hidden;border:1px solid #22304a
+}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* Section titles */
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px
+}
+.section-title{
+  font-size:28px;font-weight:700;letter-spacing:.2px
+}
+.section-desc{color:var(--muted);font-size:15px}
+
+/* Skills */
+.tags{display:flex;flex-wrap:wrap;gap:12px}
+.tag{
+  padding:10px 14px;border-radius:999px;background:#12192a;color:#cfe0ff;border:1px solid #1f2b42;
+  transition:transform .14s ease,box-shadow .14s ease,background .14s ease
+}
+.tag:hover{transform:translateY(-2px);box-shadow:0 10px 18px rgba(0,0,0,.25);background:#15223a}
+
+/* Portfolio grid */
+.grid{
+  display:grid;gap:18px;grid-template-columns:repeat(12,1fr)
+}
+.grid-3 > *{grid-column:span 4}
+@media (max-width:920px){.grid-3 > *{grid-column:span 6}}
+@media (max-width:600px){.grid-3 > *{grid-column:span 12}}
+.tile{
+  position:relative;overflow:hidden;border-radius:18px;border:1px solid #22304a;background:#0d1320
+}
+.tile img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:transform .4s ease,filter .4s ease}
+.tile:hover img{transform:scale(1.05);filter:contrast(105%) saturate(110%)}
+.tile .overlay{
+  position:absolute;inset:0;background:linear-gradient(180deg,transparent 65%,rgba(0,0,0,.5));
+  opacity:0;transition:opacity .25s ease
+}
+.tile:hover .overlay{opacity:1}
+.tile .label{
+  position:absolute;left:14px;bottom:12px;background:rgba(17,24,39,.7);
+  padding:8px 10px;border-radius:12px;font-size:13px;color:#dfe8fb;border:1px solid #20314f
+}
+
+/* Articles */
+.articles{
+  display:grid;grid-template-columns:repeat(12,1fr);gap:18px
+}
+.article{grid-column:span 6;border-radius:18px;border:1px solid #213046;background:#0e1524;padding:16px}
+.article h3{margin:0 0 6px;font-size:18px}
+.article p{margin:0;color:#b9c4d6}
+@media (max-width:780px){.article{grid-column:span 12}}
+
+/* Resume */
+.resume{
+  display:grid;grid-template-columns:repeat(12,1fr);gap:18px
+}
+.resume .card{grid-column:span 6;padding:18px}
+.resume h3{margin:0 0 8px}
+.resume ul{margin:0;padding-left:18px;color:#cfd7e6}
+@media (max-width:780px){.resume .card{grid-column:span 12}}
+.print-only{display:none}
+@media print{
+  body{background:#fff}
+  header,footer,#home,#skills,#photography,#articles,.btn:not(.print-only){display:none !important}
+  #resume{display:block !important}
+  #resume .card{page-break-inside:avoid}
+}
+
+/* Social */
+.social{
+  display:flex;align-items:center;gap:14px
+}
+.social a{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:42px;height:42px;border-radius:12px;background:#12192a;border:1px solid #20314f;color:#dfe8fb;
+  transition:transform .18s ease,background .18s ease
+}
+.social a:hover{transform:translateY(-2px);background:#16243a}
+
+/* Footer */
+footer{padding:28px 0;border-top:1px solid #1f2635;color:#a9b4c6;text-align:center;background:#0d1320}
+</style>
+</head>
+<body>
+<header id="navbar">
+  <div class="container nav">
+    <div class="brand">
+      <div class="logo">翔</div>
+      <div class="text">翔子 · 个人主页</div>
+    </div>
+    <nav class="menu">
+      <a href="#home">首页</a>
+      <a href="#photography">摄影</a>
+      <a href="#articles">文章</a>
+      <a href="#resume">简历</a>
+      <a href="#about">关于我</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+}</header>
+
+<section id="home">
+  <canvas id="hero-canvas"></canvas>
+  <div class="container hero-inner reveal">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>你好，我是翔子</h1>
+        <h2>机械工程师 | 摄影与文字记录者</h2>
+        <div class="hero-actions">
+          <a class="btn primary" href="#photography"><i class="fa-solid fa-camera"></i> 查看我的作品</a>
+          <button class="btn outline" id="download-resume"><i class="fa-solid fa-file-arrow-down"></i> 下载简历</button>
+        </div>
+      </div>
+      <div class="hero-photo card">
+        <img src="https://picsum.photos/seed/xiangzi/1200/800" alt="翔子的摄影作品预览">
+      </div>
+    </div>
+  </div>
+}</section>
+
+<section id="skills" class="compact">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title">技能与标签</div>
+      <div class="section-desc">机械助理工程师 · 25岁 · 男</div>
+    </div>
+    <div class="tags reveal">
+      <span class="tag">机械设计</span>
+      <span class="tag">电梯维护</span>
+      <span class="tag">摄影</span>
+      <span class="tag">篮球</span>
+      <span class="tag">羽毛球</span>
+      <span class="tag">跑步</span>
+      <span class="tag">阅读与音乐</span>
+      <span class="tag">持续学习</span>
+    </div>
+  </div>
+}</section>
+
+<section id="photography">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title">摄影作品</div>
+      <div class="section-desc">精选作品，点击可放大</div>
+    </div>
+    <div class="grid grid-3 reveal">
+      <div class="tile" data-img="https://picsum.photos/seed/p1/1600/1200">
+        <img src="https://picsum.photos/seed/p1/800/600" alt="作品一">
+        <div class="overlay"></div>
+        <div class="label">城市轨迹</div>
+      </div>
+      <div class="tile" data-img="https://picsum.photos/seed/p2/1600/1200">
+        <img src="https://picsum.photos/seed/p2/800/600" alt="作品二">
+        <div class="overlay"></div>
+        <div class="label">机械之美</div>
+      </div>
+      <div class="tile" data-img="https://picsum.photos/seed/p3/1600/1200">
+        <img src="https://picsum.photos/seed/p3/800/600" alt="作品三">
+        <div class="overlay"></div>
+        <div class="label">光影瞬间</div>
+      </div>
+      <div class="tile" data-img="https://picsum.photos/seed/p4/1600/1200">
+        <img src="https://picsum.photos/seed/p4/800/600" alt="作品四">
+        <div class="overlay"></div>
+        <div class="label">运动与速度</div>
+      </div>
+    </div>
+  </div>
+}</section>
+
+<section id="articles">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title">文章与链接</div>
+      <div class="section-desc">外部平台文章与随笔</div>
+    </div>
+    <div class="articles reveal">
+      <a class="article card" href="#" target="_blank">
+        <h3>电梯维保的细节与逻辑</h3>
+        <p>从安全到效率，记录一年多电梯行业实践中的思考与方法。</p>
+      </a>
+      <a class="article card" href="#" target="_blank">
+        <h3>摄影：用镜头捕捉机械之美</h3>
+        <p>在齿轮与钢铁之间，寻找秩序与审美，留白与力量并存。</p>
+      </a>
+      <a class="article card" href="#" target="_blank">
+        <h3>运动与工程思维的共振</h3>
+        <p>跑步、篮球、羽毛球如何塑造我的时间管理与团队协作。</p>
+      </a>
+      <a class="article card" href="#" target="_blank">
+        <h3>阅读与音乐：安静的能量</h3>
+        <p>在繁忙与喧嚣中，用阅读与音乐保持内在的清澈与专注。</p>
+      </a>
+    </div>
+  </div>
+}</section>
+
+<section id="resume">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title">个人简历</div>
+      <div class="section-desc">工作与教育经历，兴趣与特长</div>
+    </div>
+    <div class="resume reveal">
+      <div class="card">
+        <h3>职业经历</h3>
+        <ul>
+          <li>电梯公司 助理工程师（1年+经验）</li>
+          <li>现场维保与安全检查，数据记录与分析</li>
+          <li>协助制定维保计划与多部门协调沟通</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>兴趣爱好</h3>
+        <ul>
+          <li>跑步、篮球、羽毛球</li>
+          <li>阅读与音乐</li>
+          <li>摄影与文字记录</li>
+        </ul>
+      </div>
+    </div>
+    <div class="hero-actions" style="margin-top:18px">
+      <button class="btn primary print-only" onclick="window.print()">导出 PDF</button>
+      <button class="btn outline" onclick="printResume()">下载简历 PDF</button>
+    </div>
+  </div>
+}</section>
+
+<section id="about" class="compact">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title">关于我</div>
+      <div class="section-desc">翔子 · 机械助理工程师</div>
+    </div>
+    <div class="card reveal" style="padding:18px">
+      <p>一名充满热情的机械助理工程师，拥有一年多电梯行业实战经验。生活中是篮球、羽毛球和跑步的狂热爱好者。动静结合，致力于用严谨的逻辑构建稳固的世界，用奔跑的姿态迎接每一个挑战。</p>
+    </div>
+  </div>
+}</section>
+
+<section id="contact" class="compact">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-title">联系我</div>
+      <div class="section-desc">社交媒体与联系方式</div>
+    </div>
+    <div class="social reveal">
+      <a href="#" title="小红书">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+          <path d="M7 8h10v2H7zm0 4h6v2H7z" fill="#fff"></path>
+        </svg>
+      </a>
+      <a href="mailto:2444649315@qq.com" title="邮箱"><i class="fa-solid fa-envelope"></i></a>
+      <a href="tel:158888888" title="电话"><i class="fa-solid fa-phone"></i></a>
+    </div>
+    <div style="margin-top:14px;color:#cfd7e6">
+      <div>📞 电话：158888888</div>
+      <div>📧 邮箱：2444649315@qq.com</div>
+      <div style="margin-top:10px;color:#9fb0c8">#机械工程师 #电梯行业 #运动达人 #阅读与音乐 #持续学习</div>
+    </div>
+  </div>
+}</section>
+
+<div id="lightbox" style="position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:1500">
+  <img id="lightbox-img" src="" alt="" style="max-width:92%;max-height:92%;border-radius:12px;border:1px solid #22304a;box-shadow:0 20px 40px rgba(0,0,0,.35)">
+</div>
+
+<footer>
+  © 2026 翔子. 版权所有.
+</footer>
+
+<script>
+const navbar=document.getElementById('navbar');
+const onScroll=()=>{if(window.scrollY>10){navbar.classList.add('scrolled')}else{navbar.classList.remove('scrolled')}}
+document.addEventListener('scroll',onScroll);onScroll();
+
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+function printResume(){
+  const prevDisplay=document.body.style.display;
+  const hideIds=['home','skills','photography','articles','about','contact'];
+  const hidden=[];
+  hideIds.forEach(id=>{const el=document.getElementById(id);if(el){hidden.push(el);el.style.display='none'}});
+  window.print();
+  hidden.forEach(el=>el.style.display='');
+  document.body.style.display=prevDisplay;
+}
+
+const canvas=document.getElementById('hero-canvas');
+const ctx=canvas.getContext('2d');
+let w,h,points=[];
+function resize(){
+  w=canvas.width=canvas.clientWidth=canvas.offsetWidth;
+  h=canvas.height=canvas.clientHeight=document.getElementById('home').offsetHeight;
+  const gap=Math.max(24,Math.min(46,Math.floor(w/28)));
+  points=[];
+  for(let y=gap;y<h;y+=gap){
+    for(let x=gap;x<w;x+=gap){
+      points.push({x,y,ox:x,oy:y,seed:(x+y)/100});
+    }
+  }
+}
+function animate(t){
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='rgba(255,255,255,.6)';
+  points.forEach(p=>{
+    const vx=Math.sin(p.seed+t*.0006)*1.6;
+    const vy=Math.cos(p.seed+t*.0005)*1.6;
+    p.x=p.ox+vx; p.y=p.oy+vy;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,1.2,0,Math.PI*2);
+    ctx.fill();
+  });
+  requestAnimationFrame(animate);
+}
+window.addEventListener('resize',resize);
+resize();requestAnimationFrame(animate);
+
+const lightbox=document.getElementById('lightbox');
+const lightboxImg=document.getElementById('lightbox-img');
+document.querySelectorAll('.tile').forEach(tile=>{
+  tile.addEventListener('click',()=>{
+    const src=tile.getAttribute('data-img')||tile.querySelector('img').src;
+    lightboxImg.src=src;lightbox.style.display='flex';
+  });
+});
+lightbox.addEventListener('click',()=>{lightbox.style.display='none';lightboxImg.src=''});
+</script>
+</body>
+</html>
